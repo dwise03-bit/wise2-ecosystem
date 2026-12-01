@@ -1,4 +1,4 @@
-import { PromptManager } from '../ai-tools/prompt-manager.js';
+const { PromptManager } = require('../ai-tools/prompt-manager.js');
 
 describe('AI Tools', () => {
   let promptManager;
@@ -14,10 +14,13 @@ describe('AI Tools', () => {
   });
 
   test('should list prompts by category', () => {
+    const now = jest.spyOn(Date, 'now');
+    now.mockReturnValueOnce(1001).mockReturnValueOnce(1002);
     promptManager.createPrompt('P1', 'Content', 'code');
     promptManager.createPrompt('P2', 'Content', 'writing');
     const codePrompts = promptManager.listPrompts('code');
     expect(codePrompts.length).toBe(1);
+    now.mockRestore();
   });
 
   test('should track usage', () => {

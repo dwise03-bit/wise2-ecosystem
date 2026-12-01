@@ -179,7 +179,8 @@ class BacktestEngine {
   }
 
   calculateProfitFactor() {
-    let gains = 0, losses = 0;
+    let gains = 0;
+    const losses = 0;
 
     for (const trade of this.trades) {
       if (trade.action === 'SELL') {

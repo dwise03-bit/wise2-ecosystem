@@ -45,7 +45,7 @@ class GameStorage {
 
   saveHighScore(playerName, score) {
     try {
-      let scores = this.getHighScores(100);
+      const scores = this.getHighScores(100);
       scores.push({ name: playerName, score, date: new Date().toISOString() });
       scores.sort((a, b) => b.score - a.score);
       localStorage.setItem(this.storageKey + '_scores', JSON.stringify(scores));
